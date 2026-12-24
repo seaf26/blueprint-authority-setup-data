@@ -2,7 +2,7 @@
 
 A copy of the practice data of the live site, for setting the project up on your own computer: the database, the uploaded files, and ready-made local settings. The keys for the AI helpers and the AutoCAD drawing viewer are not here; Saif sent them in a file on WhatsApp to the number 01551183965 (see the end of the steps).
 
-Snapshot taken: 24 December 2026.
+**This is a fresh copy of the live (production) database and uploaded files, taken on 24 December 2026 at 1:10 PM Cairo time.** Anything changed on the live site after that is not in it.
 
 | File | What it is |
 |---|---|
@@ -89,6 +89,8 @@ Emails are not sent from your computer; they are written to `apps/api/storage/lo
 # بيانات التشغيل
 
 نسخة من البيانات التجريبية للموقع الحي لتشغيل المشروع على جهازك: قاعدة البيانات والملفات المرفوعة وإعدادات محلية جاهزة. مفاتيح مساعدات الذكاء الاصطناعي وعارض لوحات AutoCAD غير موجودة هنا؛ أرسلها سيف في ملف على واتساب إلى الرقم 01551183965.
+
+**هذه نسخة حديثة من قاعدة بيانات الموقع الحي والملفات المرفوعة، أُخذت يوم 24 ديسمبر 2026 الساعة 1:10 ظهرًا بتوقيت القاهرة.** أي تغيير على الموقع الحي بعد ذلك غير موجود فيها.
 
 الخطوات هي نفسها المكتوبة بالأعلى بالإنجليزية، والأوامر تُنسخ كما هي:
 
