@@ -1,6 +1,6 @@
 # Blueprint Authority: setup data
 
-A copy of the practice data of the live site, for setting the project up on your own computer: the database, the uploaded files, and ready-made local settings. The keys for the AI helpers and the AutoCAD drawing viewer are not here; the project owner sends them privately.
+A copy of the practice data of the live site, for setting the project up on your own computer: the database, the uploaded files, and ready-made local settings. The keys for the AI helpers and the AutoCAD drawing viewer are not here; Saif sent them in a file on WhatsApp to the number 01551183965 (see the end of the steps).
 
 Snapshot taken: 24 December 2026.
 
@@ -78,7 +78,7 @@ npm run dev
 
 **10. Open http://localhost:3000/auth/v2/login** and sign in with an account from the live site. Ask the project owner which account and password to use.
 
-**AI helpers and AutoCAD drawing viewer:** both are switched off, because their keys are not kept in this repository. Everything else works without them (PDFs and images still open). To switch them on, ask the project owner for the keys. You get six lines. In `apps/api/.env`, replace the lines with the same names by those six lines, save, then stop `php artisan serve` with `Ctrl + C` and start it again.
+**AI helpers and AutoCAD drawing viewer:** both are switched off, because their keys are not kept in this repository. Everything else works without them (PDFs and images still open). To switch them on: Saif sent a file on WhatsApp to the number 01551183965. It holds all the secret keys and is a copy of the live site's `.env` file. Do not use it as your whole `.env`, because it is set for the live server. Copy from it only the values you need into `apps/api/.env`: `ANTHROPIC_API_KEY`, `AUTODESK_CLIENT_ID`, `AUTODESK_CLIENT_SECRET` and `AUTODESK_BUCKET`, then set `SITE_ASSISTANT_ENABLED=true` and `AUTODESK_VIEWER_ENABLED=true`, save, and restart `php artisan serve`. Keep that file private and never put it in GitHub.
 
 Emails are not sent from your computer; they are written to `apps/api/storage/logs/laravel.log`.
 
@@ -88,7 +88,7 @@ Emails are not sent from your computer; they are written to `apps/api/storage/lo
 
 # بيانات التشغيل
 
-نسخة من البيانات التجريبية للموقع الحي لتشغيل المشروع على جهازك: قاعدة البيانات والملفات المرفوعة وإعدادات محلية جاهزة. مفاتيح مساعدات الذكاء الاصطناعي وعارض لوحات AutoCAD غير موجودة هنا؛ مالك المشروع يرسلها بشكل خاص.
+نسخة من البيانات التجريبية للموقع الحي لتشغيل المشروع على جهازك: قاعدة البيانات والملفات المرفوعة وإعدادات محلية جاهزة. مفاتيح مساعدات الذكاء الاصطناعي وعارض لوحات AutoCAD غير موجودة هنا؛ أرسلها سيف في ملف على واتساب إلى الرقم 01551183965.
 
 الخطوات هي نفسها المكتوبة بالأعلى بالإنجليزية، والأوامر تُنسخ كما هي:
 
@@ -102,6 +102,6 @@ Emails are not sent from your computer; they are written to `apps/api/storage/lo
 8. انسخ `web.env.local` إلى `apps/web` وغيّر اسمه إلى `.env.local` والصق القيمتين (الخطوة 7).
 9. شغّل الـ API ثم تطبيق الويب (الخطوتان 8 و9).
 10. افتح http://localhost:3000/auth/v2/login وسجّل الدخول بحساب من الموقع الحي. اسأل مالك المشروع عن الحساب وكلمة المرور.
-11. مساعدات الذكاء الاصطناعي وعارض AutoCAD مغلقان. لتشغيلهما اطلب المفاتيح من مالك المشروع (ستة أسطر)، واستبدل بها الأسطر التي تحمل نفس الأسماء في `apps/api/.env`، ثم أعد تشغيل `php artisan serve`.
+11. مساعدات الذكاء الاصطناعي وعارض AutoCAD مغلقان. أرسل سيف ملفًا على واتساب إلى الرقم 01551183965. الملف فيه كل المفاتيح السرية وهو نسخة من ملف `.env` الخاص بالموقع الحي. لا تستخدمه كملف `.env` كامل عندك لأنه مضبوط على الخادم الحي. انسخ منه فقط القيم التي تحتاجها إلى `apps/api/.env`: `ANTHROPIC_API_KEY` و `AUTODESK_CLIENT_ID` و `AUTODESK_CLIENT_SECRET` و `AUTODESK_BUCKET`، ثم اجعل `SITE_ASSISTANT_ENABLED=true` و `AUTODESK_VIEWER_ENABLED=true`، واحفظ، وأعد تشغيل `php artisan serve`. أبقِ هذا الملف خاصًا ولا تضعه أبدًا في GitHub.
 
 </div>
