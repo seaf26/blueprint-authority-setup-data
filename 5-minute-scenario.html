@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint Authority · 5-minute scenario</title>
+<style>
+  :root { --ink:#111; --soft:#555; --line:#e2e2e2; --owner:#1d4ed8; --contractor:#b45309; --public:#6d28d9; --warn-bg:#fdf0c4; --warn-ink:#6b4a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 20px 60px; font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:860px; margin:0 auto; }
+  h1 { font-size:30px; margin:0 0 4px; }
+  .sub { color:var(--soft); margin:0 0 22px; }
+  .label { font-size:13px; font-weight:700; letter-spacing:.05em; color:var(--soft); text-transform:uppercase; margin:26px 0 8px; }
+  .card { --c:var(--owner); border:1px solid var(--line); border-left:8px solid var(--c); border-radius:12px; padding:20px 24px; margin-bottom:18px; }
+  .card.contractor { --c:var(--contractor); } .card.public { --c:var(--public); }
+  .card.plain { border-left:1px solid var(--line); }
+  .top { display:flex; justify-content:space-between; gap:12px; font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--c); text-transform:uppercase; }
+  .top span:last-child { color:var(--soft); font-weight:500; letter-spacing:0; text-transform:none; white-space:nowrap; }
+  h2 { font-size:22px; margin:6px 0 12px; }
+  .who { background:#f4f4f3; border-radius:8px; padding:9px 14px; margin-bottom:10px; }
+  .who b { color:var(--c); }
+  .note { color:var(--soft); font-style:italic; font-size:14px; margin:0 0 6px; }
+  .step { font-size:12px; font-weight:700; letter-spacing:.05em; color:var(--soft); text-transform:uppercase; margin:20px 0 4px; }
+  .do { border-left:4px solid #dcdcdc; padding:2px 0 2px 14px; color:#444; font-size:15px; margin:6px 0; }
+  .do b.t { color:var(--c); margin-right:4px; }
+  .say-t { font-size:12px; font-weight:700; letter-spacing:.05em; color:var(--c); margin:10px 0 2px; }
+  .say { font-size:19px; line-height:1.45; margin:0; }
+  .warn { background:var(--warn-bg); color:var(--warn-ink); border-radius:8px; padding:9px 14px; margin:8px 0; font-size:15px; }
+  .warn b { font-size:12px; letter-spacing:.05em; text-transform:uppercase; margin-right:6px; }
+  code { font:14px ui-monospace,Consolas,monospace; background:#f1f1f0; padding:1px 5px; border-radius:4px; }
+  ul { margin:6px 0; padding-left:20px; } li { margin:3px 0; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; min-width:640px; }
+  th { text-align:left; color:var(--soft); font-weight:600; border-bottom:2px solid var(--line); padding:6px 8px; }
+  td { border-bottom:1px solid var(--line); padding:8px; vertical-align:top; }
+  td small { color:var(--soft); display:block; }
+  .n { font-size:20px; font-weight:800; }
+  .o { color:var(--owner); font-weight:700; } .c { color:var(--contractor); font-weight:700; } .p { color:var(--public); font-weight:700; }
+  @media print { body { padding:0; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Demo scenario: 5-minute recording</h1>
+  <p class="sub">Blueprint Authority · Zayed Heights – Sheikh Zayed · read the big lines out loud, do the small lines with the mouse. All times are Cairo time.</p>
+
+  <div class="label">Windows to open first</div>
+  <div class="card plain">
+    <div class="scroll">
+    <table>
+      <tr><th>Window</th><th>Side</th><th>Account</th><th>Role in the system</th><th>Leave it open on</th><th>Scene</th></tr>
+      <tr><td class="n p">1</td><td><span class="p">Public</span><small>No account</small></td><td><b>Website visitor</b><small>not signed in, private window</small></td><td>Sees only the public website</td><td>Home page, in English</td><td>1</td></tr>
+      <tr><td class="n o">2</td><td><span class="o">Owner</span><small>Sanabel Heights</small></td><td><b>Sanabel admin</b><small>the email is in your test plan</small></td><td>Company admin: invites people, gives roles</td><td>Give a role</td><td>2</td></tr>
+      <tr><td class="n o">3</td><td><span class="o">Owner</span><small>Sanabel Heights</small></td><td><b>Sherif Ashour</b><small>procurement@sanabel.example.test</small></td><td>Procurement manager: creates and publishes tenders</td><td>Tenders page</td><td>3</td></tr>
+      <tr><td class="n c">4</td><td><span class="c">Contractor</span><small>Sahm Al-Omran</small></td><td><b>Tarek Shalaby Jr</b><small>director@sahm.example.test</small></td><td>Director: applies and uploads the documents</td><td>My tenders</td><td>4</td></tr>
+      <tr><td class="n c">5</td><td><span class="c">Contractor</span><small>Sahm Al-Omran</small></td><td><b>Mahmoud Eid</b><small>estimator@sahm.example.test</small></td><td>Estimator: prices the BOQ and submits the bid</td><td>The tender's bid page, technical file uploaded</td><td>5</td></tr>
+      <tr><td class="n o">6</td><td><span class="o">Owner</span><small>Sanabel Heights</small></td><td><b>Laila Saad</b><small>chair@sanabel.example.test</small></td><td>Committee chair: opens and judges the bids</td><td>The earlier tender, already opened</td><td>6</td></tr>
+      <tr><td class="n c">7</td><td><span class="c">Contractor</span><small>Sahm Al-Omran</small></td><td><b>Omar Zaki</b><small>siteeng@sahm.example.test</small></td><td>Site engineer: sends inspection requests</td><td>Home</td><td>7</td></tr>
+    </table>
+    </div>
+    <p><b>How:</b> one browser profile for each window. The site is <code>https://srv1821736.hstgr.cloud</code>.</p>
+  </div>
+
+  <div class="card plain">
+    <p style="margin-top:0"><b>The two cuts.</b> Record scenes 1 to 3, then stop. Off camera, as Tarek, register interest in the tender and upload the first five documents. Record scene 4, then stop again.</p>
+    <p>Off camera again: Dina (<code>evaluator@sanabel.example.test</code>) passes Sahm, and Sahm's admin (<code>admin@sahm.example.test</code>) gives Mahmoud the Estimator role on the tender. Upload his technical file, then record scenes 5 to 7.</p>
+    <p><b>The clock after Publish</b> (example: you press Publish at 6:00 pm):</p>
+    <ul>
+      <li><b>6:00 – 6:10</b> · Sherif saves the committee. Tarek registers, uploads the six papers and sends them. Send is refused after 6:10.</li>
+      <li><b>6:10 – 6:35</b> · Dina passes Sahm, Mahmoud gets his role, uploads the technical file, prices, seals and submits. Submit is refused after 6:35.</li>
+      <li><b>From 6:40</b> · the new tender can be opened. Scene 6 does not need it: it uses the earlier tender.</li>
+    </ul>
+    <p><b>Files:</b> everything you upload is in the <b>Blueprint Authority</b> folder on the Desktop.</p>
+    <p><b>Stay under 5:00:</b> in the edit, cut every page load and speed up typing and uploads. If you still run long, drop the outside contractor in scene 3.</p>
+    <p style="margin-bottom:0"><b>Yellow lines:</b> things to confirm in rehearsal, or to watch while recording.</p>
+  </div>
+
+  <div class="label">The recording</div>
+
+  <div class="card public">
+    <div class="top"><span>Scene 1 · Window 1 · Website</span><span>0:00 – 0:35</span></div>
+    <h2>The website</h2>
+    <div class="who">Not signed in · public website</div>
+    <div class="do"><b class="t">DO</b> Start at the top of the home page. Drag the 3D building slowly.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“This is Blueprint Authority: one project, one record, for the owner, the consultant and the contractor. This 3D model is our own university, the Arab Open University in Egypt.”</p>
+    <div class="do"><b class="t">DO</b> Above the building, click <b>02 E-JUST Campus</b>.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“And this is E-JUST, the Egypt-Japan University in Alexandria, where I trained and learned the full cycle of a construction project. That cycle is what we built.”</p>
+  </div>
+
+  <div class="card">
+    <div class="top"><span>Scene 2 · Window 2 · Owner</span><span>0:35 – 1:05</span></div>
+    <h2>The admin gives roles and names the committee</h2>
+    <div class="who">Signed in as <b>Sanabel admin</b> · <b>Company admin</b> · Sanabel Heights (owner)</div>
+    <div class="do"><b class="t">DO</b> Show the invite button. Then open <b>Give a role</b>.</div>
+    <div class="warn"><b>Check in rehearsal</b>where the invite button is.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“I’m signed in as the admin of Sanabel, the owner company. The admin invites each person by email, then picks their role and where it applies. The permissions come ready with the role, so each person sees only what their job needs.”</p>
+    <div class="do"><b class="t">DO</b> Colleague: <b>Laila Saad</b> only. Role: <b>Tender Committee Chair</b>. Where: <b>the whole company</b>. Save.</div>
+    <div class="do"><b class="t">DO</b> Again: the second person, role <b>Tender Committee Member</b>, where: <b>the whole company</b>. Save.</div>
+    <div class="warn"><b>Watch</b>One colleague per role. If Laila already holds the role from rehearsal, the place shows as already given: do the second person on camera instead, or remove the role before recording.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“He also names the tender committee: a chair, and a member to judge with her. From now on they sit on every new tender.”</p>
+  </div>
+
+  <div class="card">
+    <div class="top"><span>Scene 3 · Window 3 · Owner</span><span>1:05 – 2:00</span></div>
+    <h2>A new tender, an outside contractor and the committee</h2>
+    <div class="who">Signed in as <b>Sherif Ashour</b> · <b>Procurement manager</b> · Sanabel Heights (owner)</div>
+    <p class="note">Fill at normal speed while recording, and speed it up in the edit.</p>
+    <div class="warn"><b>Watch</b>Coming back from the BOQ sheets tab can restart the tender form at step 1. That is why the BOQ file is built first.</div>
+
+    <div class="step">Part 1 · The BOQ from the library</div>
+    <div class="do"><b class="t">DO</b> Tenders → <b>BOQ sheets</b>. Under a section press <b>+ From library</b>, tick two items, press <b>Add</b>, then type the two quantities.</div>
+    <div class="do"><b class="t">DO</b> Press <b>Save as a BOQ file for tenders</b>.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“Now I’m Sherif Ashour, the owner’s procurement manager. The work items come from the company’s own library, so he only types the quantities.”</p>
+
+    <div class="step">Part 2 · Step 1 of the form: Scope</div>
+    <div class="do"><b class="t">DO</b> Tenders → <b>New tender</b>. Choose the trade and the section.</div>
+    <div class="do"><b class="t">DO</b> Under “Who can see this tender?” choose <b>Invite-only</b> and tick <b>Sahm</b>.</div>
+    <div class="do"><b class="t">DO</b> Under “Not on the platform? Invite by email” press <b>Add an email</b>. Type the email <b>and a company name</b> (both are required). Press <b>Next</b>.</div>
+    <div class="warn"><b>Check in rehearsal</b>Send one invite to your own email first and see that it arrives.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“He creates a new tender. He invites Sahm, and a new contractor from outside the system, just by email.”</p>
+
+    <div class="step">Part 3 · Step 2: Documents</div>
+    <div class="do"><b class="t">DO</b> BOQ: tick the BOQ file you just saved.</div>
+    <div class="do"><b class="t">DO</b> Specifications: upload <code>ZH-SPEC-01_Technical-Specifications.pdf</code>. Conditions: upload <code>ZH-COND-01_Tender-Conditions.pdf</code>. Press <b>Next</b>.</div>
+    <div class="warn"><b>Watch</b>Put each file under its own heading. The two are easy to swap.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“He attaches the bill of quantities, the specifications and the conditions.”</p>
+
+    <div class="step">Part 4 · Step 3: Pre-qualification</div>
+    <div class="do"><b class="t">DO</b> Type one line in the tender terms box and one line in the bid bond terms box. There is nothing to tick: the six company papers are always asked for. Press <b>Next</b>.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“Every bidder must send six company documents before he can price.”</p>
+
+    <div class="step">Part 5 · Step 4: Dates (all today, minutes apart)</div>
+    <div class="do"><b class="t">DO</b> Qualification closes: <b>now + 10 minutes</b>. Bid deadline: <b>now + 35 minutes</b>. Opening: <b>now + 40 minutes</b>. Press <b>Next</b>.</div>
+    <div class="warn"><b>Watch</b>Type Cairo clock times. The dates must run in that order and all be in the future, or Next is refused. Leave “questions close” empty. Count the ten minutes from the moment you press Publish.</div>
+
+    <div class="step">Part 6 · Step 5: Review &amp; publish</div>
+    <div class="do"><b class="t">DO</b> Scroll the summary once, then press <b>Publish</b>. Wait for the <b>Published</b> box.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“He sets the dates, checks everything once, and publishes.”</p>
+
+    <div class="step">Part 7 · The committee (after publishing)</div>
+    <div class="do"><b class="t">DO</b> Press the button inside the <b>Published</b> box. It opens the opening page.</div>
+    <div class="do"><b class="t">DO</b> Under <b>Committee members</b> tick Laila Saad and the second member. In <b>Choose a chair</b> pick Laila. Press <b>Save committee and schedule</b>.</div>
+    <div class="warn"><b>Check in rehearsal</b>The page also asks for the minimum attendance and the opening time. Set attendance to 2 and the same opening time as on the form. Save it straight after Publish: it is refused once the opening time has passed.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“Then he picks the head of the committee, and a second member to judge with her. Nobody can open the prices alone.”</p>
+  </div>
+
+  <div class="card contractor">
+    <div class="top"><span>Scene 4 · Window 4 · Contractor</span><span>2:00 – 2:35</span></div>
+    <h2>The contractor applies and uploads documents</h2>
+    <div class="who">Signed in as <b>Tarek Shalaby Jr</b> · <b>Director</b> · Sahm Al-Omran (contractor)</div>
+    <p class="note"><b>Cut before this scene:</b> register Sahm's interest and upload the first five documents off camera.</p>
+    <div class="do"><b class="t">DO</b> My tenders → <b>Open prequalification requirements</b>. In the last row press <b>Upload file</b>, choose <code>SAHM-PQ-06_Solvency-Letter.pdf</code> and type <b>31 March 2027</b>.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“I’m signed in as Tarek Shalaby, the director of Sahm, a contractor. The owner asked for six company documents. He uploads the last one, with the date it’s valid until.”</p>
+    <div class="do"><b class="t">DO</b> Wait for <b>6 of 6 ready</b>, then press <b>Send 6 documents for review</b>.</div>
+    <div class="warn"><b>Watch</b>Send before qualification closes (Publish + 10 minutes), or it is refused.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“Six of six are ready, so he sends them for review.”</p>
+  </div>
+
+  <div class="card contractor">
+    <div class="top"><span>Scene 5 · Window 5 · Contractor</span><span>2:35 – 3:10</span></div>
+    <h2>Pricing the BOQ from the library</h2>
+    <div class="who">Signed in as <b>Mahmoud Eid</b> · <b>Estimator</b> · Sahm Al-Omran (contractor)</div>
+    <p class="note"><b>Cut before this scene:</b> Dina passes Sahm, Sahm's admin gives Mahmoud the Estimator role on this tender, and his technical file <code>SAHM-ZH-TP-01_Technical-Proposal.pdf</code> is uploaded. See “The two cuts” at the top.</p>
+    <div class="do"><b class="t">DO</b> Under <b>Price the bill of quantities</b>, press <b>Fill from my library</b>. Type one missing rate.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“The owner approved the documents, so Sahm can price. I’m Mahmoud Eid, Sahm’s estimator. He fills the prices from the company’s own library with one click, and types what’s missing.”</p>
+    <div class="do"><b class="t">DO</b> Press <b>Seal the priced bill of quantities</b>, confirm the total, then <b>Submit</b>.</div>
+    <div class="warn"><b>Watch</b>Submit before the bid deadline (Publish + 35 minutes), or it is refused.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“He seals the bid and submits it. Until the opening, nobody can read his prices, not even the owner.”</p>
+  </div>
+
+  <div class="card">
+    <div class="top"><span>Scene 6 · Window 6 · Owner</span><span>3:10 – 3:55</span></div>
+    <h2>What does the AI think?</h2>
+    <div class="who">Signed in as <b>Laila Saad</b> · <b>Committee chair</b> · Sanabel Heights (owner)</div>
+    <div class="do"><b class="t">DO</b> On the earlier tender's opening page, show the two prices side by side, then scroll to the <b>AI price review</b>. Point at one finding, then the pick.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“I’m Laila Saad, the chair of the owner’s committee. The new tender is still sealed, so this is an earlier one, already opened. The AI reads both bids, shows where the prices differ and where the risks are, and says which bid it would pick, and why.”</p>
+    <div class="do"><b class="t">DO</b> Show the committee's recommendation and the award.</div>
+    <div class="warn"><b>Check in rehearsal</b>where the recommendation and the award are shown on this page.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“But the AI only advises. The committee members judge, and the CEO awards with a written reason.”</p>
+  </div>
+
+  <div class="card contractor">
+    <div class="top"><span>Scene 7 · Window 7 · Contractor</span><span>3:55 – 4:40</span></div>
+    <h2>The AI fills the inspection request</h2>
+    <div class="who">Signed in as <b>Omar Zaki</b> · <b>Site engineer</b> · Sahm Al-Omran (contractor)</div>
+    <div class="do"><b class="t">DO</b> Press <b>Agent</b>. Paste: <code>Fill an inspection request for interior plastic paint, ground floor, tomorrow</code> → send.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“Now we’re on site. I’m Omar Zaki, Sahm’s site engineer. The paint is finished, so he asks for an inspection in his own words.”</p>
+    <div class="do"><b class="t">DO</b> Press <b>Confirm</b>. The form opens, filled in. Add <code>Wall-Photo_Interior-Paint.jpg</code>.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“The AI agent fills the form: the work, the location and the time. He adds a photo and checks it.”</p>
+    <div class="do"><b class="t">DO</b> Press <b>Send</b>.</div>
+    <div class="say-t">SAY</div>
+    <p class="say">“And he presses Send himself. Nothing goes out without him, and the consultant receives it right away.”</p>
+  </div>
+
+  <div class="card plain">
+    <div class="top"><span style="color:#555">Closing</span><span>4:40 – 4:52</span></div>
+    <div class="say-t" style="color:#111">SAY</div>
+    <p class="say">“From the tender to the site, everyone works on one record, and each person sees only what their role allows. That’s Blueprint Authority.”</p>
+    <div class="do"><b class="t" style="color:#111">DO</b> Stop recording.</div>
+  </div>
+</main>
+</body>
+</html>

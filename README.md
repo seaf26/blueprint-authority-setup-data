@@ -11,8 +11,33 @@ A copy of the practice data of the live site, for setting the project up on your
 | `api.env` | Ready-made settings for the API on your own computer. |
 | `web.env.local` | Ready-made settings for the web app. Two values are pasted in step 7. |
 | `test-plan.html` | The test plan (in Arabic): the practice accounts with their passwords, and step-by-step tests to follow. Open it in a browser. |
+| `5-minute-scenario.html` | A ready scenario to follow on the live site, scene by scene. |
 
-## Steps
+## The easy way: try it on the live site (no setup)
+
+If you only want to see the system working, you do not need to install anything. It is easier to open the live (production) project:
+
+1. Open **https://srv1821736.hstgr.cloud**
+2. Sign in with one of the practice accounts. The accounts and their passwords are in [`test-plan.html`](test-plan.html) in this repository. Download the file and open it in a browser.
+3. If you want a ready scenario to follow, use [`5-minute-scenario.html`](5-minute-scenario.html) from this repository. It walks through one tender from start to finish, scene by scene, with what to click in each one.
+
+**The scenario, only if you want to test it.** Open one browser window (a separate browser profile) for each account:
+
+| Scene | Window | Side | Sign in as | What happens |
+|---|---|---|---|---|
+| 1 | 1 | Public | nobody (not signed in) | The public website and its 3D building. |
+| 2 | 2 | Owner | Sanabel company admin | Gives roles and names the tender committee (chair and member). |
+| 3 | 3 | Owner | Sherif Ashour, `procurement@sanabel.example.test` | Builds the BOQ from the library, creates and publishes an invite-only tender, saves the committee. |
+| 4 | 4 | Contractor | Tarek Shalaby Jr, `director@sahm.example.test` | Uploads the six company documents and sends them for review. |
+| 5 | 5 | Contractor | Mahmoud Eid, `estimator@sahm.example.test` | Prices the BOQ from his company's library, seals and submits the bid. |
+| 6 | 6 | Owner | Laila Saad, `chair@sanabel.example.test` | Opens an earlier tender: prices side by side and the AI price review. |
+| 7 | 7 | Contractor | Omar Zaki, `siteeng@sahm.example.test` | Sends an inspection request from site. |
+
+Good to know: the scenario was written as a script for a 5-minute recording, so it also has lines to read aloud; you can ignore them. The tender in it has real deadlines minutes apart, so scenes 3 to 5 must be done in order and without long breaks. Scenes 1, 6 and 7 can be tried on their own at any time.
+
+---
+
+## Steps (to run it on your own computer)
 
 First do **Steps 1, 2 and 3** in the main project's README (install the programs, download the project, start the database). Then:
 
@@ -92,6 +117,30 @@ Emails are not sent from your computer; they are written to `apps/api/storage/lo
 نسخة من البيانات التجريبية للموقع الحي لتشغيل المشروع على جهازك: قاعدة البيانات والملفات المرفوعة وإعدادات محلية جاهزة. مفاتيح مساعدات الذكاء الاصطناعي وعارض لوحات AutoCAD غير موجودة هنا؛ أرسلها سيف في ملف على واتساب إلى الرقم 01551183965.
 
 **هذه نسخة حديثة من قاعدة بيانات الموقع الحي والملفات المرفوعة، أُخذت يوم 24 ديسمبر 2026 الساعة 1:10 ظهرًا بتوقيت القاهرة.** أي تغيير على الموقع الحي بعد ذلك غير موجود فيها.
+
+## الطريقة الأسهل: جرّبه على الموقع الحي (بدون تثبيت)
+
+إذا كنت تريد فقط أن ترى النظام وهو يعمل، فلا تحتاج أن تثبّت شيئًا. الأسهل أن تفتح المشروع الحي (production):
+
+1. افتح **https://srv1821736.hstgr.cloud**
+2. سجّل الدخول بأحد الحسابات التجريبية. الحسابات وكلمات مرورها في ملف [`test-plan.html`](test-plan.html) في هذا المستودع. نزّل الملف وافتحه في المتصفح.
+3. إذا أردت سيناريو جاهزًا تتبعه، استخدم ملف [`5-minute-scenario.html`](5-minute-scenario.html) من هذا المستودع (بالإنجليزية). يمرّ على مناقصة واحدة من البداية للنهاية، مشهدًا بعد مشهد، ومعه ما تضغط عليه في كل مشهد.
+
+**السيناريو، فقط إذا أردت أن تختبره.** افتح نافذة متصفح (ملف متصفح مستقل) لكل حساب:
+
+| المشهد | النافذة | الطرف | سجّل الدخول باسم | ماذا يحدث |
+|---|---|---|---|---|
+| 1 | 1 | عام | بدون حساب | الموقع العام ومجسّم المبنى ثلاثي الأبعاد. |
+| 2 | 2 | المالك | مدير شركة Sanabel | يعطي الأدوار ويسمّي لجنة المناقصة (رئيس وعضو). |
+| 3 | 3 | المالك | Sherif Ashour، `procurement@sanabel.example.test` | يبني المقايسة من المكتبة، ينشئ مناقصة بالدعوة فقط وينشرها، ويحفظ اللجنة. |
+| 4 | 4 | المقاول | Tarek Shalaby Jr، `director@sahm.example.test` | يرفع أوراق الشركة الست ويرسلها للمراجعة. |
+| 5 | 5 | المقاول | Mahmoud Eid، `estimator@sahm.example.test` | يسعّر المقايسة من مكتبة شركته، يختم العطاء ويقدّمه. |
+| 6 | 6 | المالك | Laila Saad، `chair@sanabel.example.test` | تفتح مناقصة سابقة: الأسعار جنبًا إلى جنب ومراجعة الذكاء الاصطناعي للأسعار. |
+| 7 | 7 | المقاول | Omar Zaki، `siteeng@sahm.example.test` | يرسل طلب فحص من الموقع. |
+
+معلومة مفيدة: السيناريو كُتب كنص لتسجيل فيديو مدته 5 دقائق، ففيه أيضًا جمل تُقرأ بصوت عالٍ ويمكنك تجاهلها. المناقصة فيه لها مواعيد حقيقية بينها دقائق، فالمشاهد من 3 إلى 5 تُنفَّذ بالترتيب وبدون توقف طويل. المشاهد 1 و6 و7 يمكن تجربتها وحدها في أي وقت.
+
+## التشغيل على جهازك
 
 الخطوات هي نفسها المكتوبة بالأعلى بالإنجليزية، والأوامر تُنسخ كما هي:
 
