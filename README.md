@@ -12,6 +12,7 @@ A copy of the practice data of the live site, for setting the project up on your
 | `web.env.local` | Ready-made settings for the web app. Two values are pasted in step 7. |
 | `test-plan.html` | The test plan (in Arabic): the practice accounts with their passwords, and step-by-step tests to follow. Open it in a browser. |
 | `5-minute-scenario.html` | A ready scenario to follow on the live site, scene by scene. |
+| `scenario-files/` | The practice files the scenario asks you to upload: the tender specifications and conditions, Sahm's six company papers and technical proposal, and a wall photo. |
 
 ## The easy way: try it on the live site (no setup)
 
@@ -32,6 +33,8 @@ If you only want to see the system working, you do not need to install anything.
 | 5 | 5 | Contractor | Mahmoud Eid, `estimator@sahm.example.test` | Prices the BOQ from his company's library, seals and submits the bid. |
 | 6 | 6 | Owner | Laila Saad, `chair@sanabel.example.test` | Opens an earlier tender: prices side by side and the AI price review. |
 | 7 | 7 | Contractor | Omar Zaki, `siteeng@sahm.example.test` | Sends an inspection request from site. |
+
+The scenario says the files to upload are "in the Blueprint Authority folder on the Desktop". For you they are in the `scenario-files` folder of this repository.
 
 Good to know: the scenario was written as a script for a 5-minute recording, so it also has lines to read aloud; you can ignore them. The tender in it has real deadlines minutes apart, so scenes 3 to 5 must be done in order and without long breaks. Scenes 1, 6 and 7 can be tried on their own at any time.
 
@@ -137,6 +140,8 @@ Emails are not sent from your computer; they are written to `apps/api/storage/lo
 | 5 | 5 | المقاول | Mahmoud Eid، `estimator@sahm.example.test` | يسعّر المقايسة من مكتبة شركته، يختم العطاء ويقدّمه. |
 | 6 | 6 | المالك | Laila Saad، `chair@sanabel.example.test` | تفتح مناقصة سابقة: الأسعار جنبًا إلى جنب ومراجعة الذكاء الاصطناعي للأسعار. |
 | 7 | 7 | المقاول | Omar Zaki، `siteeng@sahm.example.test` | يرسل طلب فحص من الموقع. |
+
+السيناريو يقول إن الملفات التي تُرفع موجودة في مجلد Blueprint Authority على سطح المكتب. بالنسبة لك هي في مجلد `scenario-files` في هذا المستودع.
 
 معلومة مفيدة: السيناريو كُتب كنص لتسجيل فيديو مدته 5 دقائق، ففيه أيضًا جمل تُقرأ بصوت عالٍ ويمكنك تجاهلها. المناقصة فيه لها مواعيد حقيقية بينها دقائق، فالمشاهد من 3 إلى 5 تُنفَّذ بالترتيب وبدون توقف طويل. المشاهد 1 و6 و7 يمكن تجربتها وحدها في أي وقت.
 
