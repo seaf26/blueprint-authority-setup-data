@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة اختبار Blueprint Authority – خاص</title><style>
+:root{--ink:#151024;--soft:#5d5670;--rule:#e2d8ff;--pale:#f7f3ff;--p:#8c46f7;--ok:#1f7a3a;--bug:#b3261e;--blk:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+header.top{background:#100820;color:#fff;padding:28px 20px}header.top .wrap{padding:0 20px}
+h1{margin:0 0 6px;font-size:30px}h2{margin:42px 0 10px;font-size:24px;border-bottom:3px solid var(--p);padding-bottom:6px}h3{margin:28px 0 10px;color:var(--p)}
+.warn{background:#fff4e5;border-inline-start:5px solid #e08a00;padding:10px 14px;margin:14px 0}
+.box{background:var(--pale);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:start;vertical-align:top}
+th{background:var(--pale)}.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}code{font-family:Consolas,monospace;font-size:13px;background:#f1edf9;padding:1px 5px;border-radius:4px}
+
+nav.toc{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--rule);padding:8px 20px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav.toc a{text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:99px;padding:3px 12px;font-size:14px}
+.prog{margin-inline-start:auto;font-weight:700}.bar{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;width:180px;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:var(--p)}
+article.t{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin:12px 0;background:#fff}
+article.t header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.id{font-weight:700;color:var(--p)}
+.who{background:#100820;color:#fff;border-radius:6px;padding:1px 8px;font-size:13px}
+article.t select{margin-inline-start:auto}.story{font-weight:600;margin:8px 0 4px}ol{margin:4px 0;padding-inline-start:22px}
+.exp{background:var(--pale);border-radius:8px;padding:6px 10px;margin:8px 0}
+textarea{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
+article.t.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}article.t.bug{border-color:var(--bug);box-shadow:inset 4px 0 0 var(--bug)}article.t.block{border-color:var(--blk);box-shadow:inset 4px 0 0 var(--blk)}
+.flow{font-weight:700;font-size:18px}button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--p);background:#fff;color:var(--p);cursor:pointer}
+@media print{nav.toc,button{display:none}.pw code{filter:none}article.t{break-inside:avoid}textarea{border:0;min-height:0}}
+</style></head><body>
+<header class="top"><div class="wrap"><h1>خطة اختبار Blueprint Authority</h1>
+<div>الدورة الكاملة خطوة بخطوة: 90 اختباراً بصيغة قصة مستخدم · أُعدّت 13 ديسمبر 2026</div></div></header>
+<nav class="toc"><a href="#how">طريقة الاختبار</a><a href="#acc">الحسابات</a><a href="#a">أ. جولة سريعة</a><a href="#b">ب. الدورة الكاملة</a><a href="#c">ج. ميزات عامة</a><a href="#bug">الإبلاغ</a>
+<span class="prog"><span id="pt">0/90</span> <span class="bar"><i id="pb" style="width:0"></i></span></span></nav>
+<div class="wrap">
+<div class="warn"><b>ملف خاص:</b> فيه كلمات مرور. لا ترسله ولا ترفعه على الإنترنت. الحسابات كلها تجريبية (‎.example.test‎) والبيانات غير حقيقية.</div>
+
+<h2 id="how">طريقة الاختبار</h2>
+<div class="box"><b>أين تختبر؟</b><br>
+• <b>النسخة المحلية</b> على جهازك: <a class="ltr" href="http://localhost:3000">http://localhost:3000</a> — أحدث نسخة من الكود. تعمل فقط على هذا الكمبيوتر وأثناء تشغيل الخادم.<br>
+• <b>الموقع الحي</b>: <a class="ltr" href="https://srv1821736.hstgr.cloud">https://srv1821736.hstgr.cloud</a> — يفتح من أي جهاز ومن الهاتف، لكن قد يتأخر عن آخر التعديلات، والذكاء الاصطناعي مغلق فيه.<br>
+كلمة المرور تختلف بين النسختين: عمود «محلي» وعمود «الموقع الحي» في جدول الحسابات.</div>
+<div class="box"><b>قواعد مهمة</b><br>
+1. كل حساب في نافذة منفصلة: استخدم نافذة InPrivate / Incognito أو ملف تعريف متصفح مختلف لكل شخص. تسجيل دخول نفس الحساب في مكان آخر يخرجه من المكان الأول.<br>
+2. اتبع الترتيب في الجزء «ب»؛ كل خطوة تعتمد على التي قبلها. الشخص المطلوب مكتوب على كل بطاقة.<br>
+3. بعد منح دور لشخص، أغلق التطبيق وافتحه مرة أخرى بحسابه ليرى الصفحات الجديدة.<br>
+4. لا يُرسل أي بريد في النسخ التجريبية: الدعوات ورموز الدخول بخطوتين لا تصل. لا تُفعّل «اشتراط الخطوتين لكل الشركة».<br>
+5. لكل بطاقة: ضع علامة «تم»، واختر النتيجة (نجح / خطأ / متوقف)، واكتب ملاحظتك. كل شيء يُحفظ تلقائياً في هذا المتصفح.<br>
+6. ملفات جاهزة للرفع (PDF ومخططات وعطاءات): مجلد <code class="ltr">status/realistic-cycle/</code> (downloads و generated)، وملف P6 في <code class="ltr">status/practice-files/</code>.</div>
+<div class="box"><b>الدورة:</b> <span class="flow">التجهيز ← التصميم ← المناقصة ← العقد ← الموقع ← المستخلصات ← الإغلاق</span></div>
+
+<h2 id="acc">الحسابات وكلمات المرور</h2>
+
+<div style="overflow-x:auto"><table><thead><tr><th>البريد</th><th>الشركة</th><th>الوظيفة</th><th>يستخدم في</th><th>كلمة المرور – محلي</th><th>كلمة المرور – الموقع الحي</th></tr></thead>
+<tbody><tr><td class='ltr'><b>admin@platform.example.test</b></td><td>المنصة</td><td>مسؤول المنصة<br><small>Platform admin</small></td><td>الشركات العميلة، إعداد معايير التأهيل للمناقصة</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-dnJipxwv1aODPvsP</code></td></tr><tr><td class='ltr'><b>admin@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>مسؤول شركة المالك<br><small>Mona Fathy</small></td><td>الأعضاء، منح الأدوار، ملف الشركة، الاشتراك</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-1Q8rjNJsE1UTZhPr</code></td></tr><tr><td class='ltr'><b>ceo@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>الرئيس التنفيذي<br><small>Adel Kamel</small></td><td>اعتماد المخططات، تجميد التخصصات، الترسية، توقيع العقد، اعتماد المستخلص</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-70QccaZlt70qf6NW</code></td></tr><tr><td class='ltr'><b>pm@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>مدير المشروع<br><small>Nour Hegazy</small></td><td>إنشاء المشروع، تعيين الاستشاري، الإشراف، تسليم الموقع</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-rbNbNQjKALEy5xIL</code></td></tr><tr><td class='ltr'><b>procurement@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>المشتريات وضبط المستندات<br><small>—</small></td><td>استلام كشوف الإرسال، المناقصة، مسودة العقد وجدول الكميات</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-BXc4Kc5HPv91tbv2</code></td></tr><tr><td class='ltr'><b>evaluator@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>مراجع فني / مقيّم<br><small>—</small></td><td>مراجعة اللوحات، تقييم التأهيل والعروض الفنية</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-Fz89SnKUq0dxxN2U</code></td></tr><tr><td class='ltr'><b>chair@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>رئيس لجنة المناقصة<br><small>—</small></td><td>جلسة الفتح، التقييم</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-8pOO3TGyHl2weut0</code></td></tr><tr><td class='ltr'><b>member@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>عضو لجنة المناقصة<br><small>—</small></td><td>جلسة الفتح، التقييم</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-PXO2xOPg3uX80AVD</code></td></tr><tr><td class='ltr'><b>finance@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>مالية المالك<br><small>—</small></td><td>الموافقة على المستخلص</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-T8ulYY4cAFIcidAa</code></td></tr><tr><td class='ltr'><b>treasury@sanabel.example.test</b></td><td>سنابل (المالك)</td><td>الخزينة<br><small>Hany Saleh</small></td><td>تسجيل التحويل البنكي</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-5y4iSGwm58tibnX7</code></td></tr><tr><td class='ltr'><b>admin@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>مسؤول شركة الاستشاري<br><small>—</small></td><td>منح أدوار فريق الاستشاري</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-UMnHY99ULHy6LDHa</code></td></tr><tr><td class='ltr'><b>director@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>مدير المشروع لدى الاستشاري<br><small>Yasmin Fouad</small></td><td>متابعة التصميم، الرد على أسئلة المتقدمين</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-TIu9qeS5AtTLuplK</code></td></tr><tr><td class='ltr'><b>architect@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>مهندس معماري (قائد التخصص)<br><small>—</small></td><td>تسجيل اللوحات، المراجعات، كشوف الإرسال</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-l7Om77Ld004DKRiS</code></td></tr><tr><td class='ltr'><b>structural@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>مهندس إنشائي / مهندس موقع<br><small>—</small></td><td>لوحات إنشائية، تقييم فحوصات الإنشائي</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-et6C97TFcTzAfsPQ</code></td></tr><tr><td class='ltr'><b>mep@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>مهندس كهروميكانيك / مهندس موقع<br><small>—</small></td><td>لوحات MEP، فحوصات MEP</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-qK1o2eB2rRgL0f8A</code></td></tr><tr><td class='ltr'><b>re@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>المهندس المقيم<br><small>—</small></td><td>توزيع الفحوصات، RFI/NCR، اعتماد البرنامج والمستخلص</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-s0vS2VqPievU5Vjv</code></td></tr><tr><td class='ltr'><b>qs@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>مهندس الكميات<br><small>—</small></td><td>قياس المستخلص</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-WI8xJzpICrA6nlAr</code></td></tr><tr><td class='ltr'><b>docs@kemet.example.test</b></td><td>كيميت آرك (الاستشاري)</td><td>مسؤول المستندات<br><small>—</small></td><td>توجيه طلبات الاستيضاح</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-7VsWZN3KT7Lv6Ei1</code></td></tr><tr><td class='ltr'><b>admin@sahm.example.test</b></td><td>سهم العمران (المقاول)</td><td>مسؤول شركة المقاول<br><small>—</small></td><td>الأعضاء والأدوار وشعار الشركة</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-lkba5f6A2h45yhbg</code></td></tr><tr><td class='ltr'><b>director@sahm.example.test</b></td><td>سهم العمران (المقاول)</td><td>مدير المقاول<br><small>—</small></td><td>التسجيل في المناقصة، التأهيل، خطاب الترسية، التوقيع، تأكيد الاستلام</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-GNS2tI4Ub81114R1</code></td></tr><tr><td class='ltr'><b>estimator@sahm.example.test</b></td><td>سهم العمران (المقاول)</td><td>مهندس التسعير<br><small>—</small></td><td>مكتبة الأسعار، تحليل الأسعار، تقديم العطاء</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-4jM571IYlJqbmpZv</code></td></tr><tr><td class='ltr'><b>sitemgr@sahm.example.test</b></td><td>سهم العمران (المقاول)</td><td>مدير الموقع<br><small>Ayman Fathy</small></td><td>البرنامج الزمني، النماذج، التقرير اليومي، المهام</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-JOznj0gD2pgxACvy</code></td></tr><tr><td class='ltr'><b>siteeng@sahm.example.test</b></td><td>سهم العمران (المقاول)</td><td>مهندس الموقع<br><small>Omar Zaki</small></td><td>طلبات الفحص، المطالبة بالمستخلص</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-v263RCX4U33Uvg0a</code></td></tr><tr><td class='ltr'><b>director@qantara.example.test</b></td><td>قنطرة (مقاول منافس)</td><td>مدير المقاول<br><small>—</small></td><td>متقدم ثانٍ في المناقصة</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-u1DwOa03nFsp02SH</code></td></tr><tr><td class='ltr'><b>estimator@qantara.example.test</b></td><td>قنطرة (مقاول منافس)</td><td>مهندس التسعير<br><small>—</small></td><td>عطاء المتقدم الثاني</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-k2k2bAxFxkU4U5e1</code></td></tr><tr><td class='ltr'><b>admin@qantara.example.test</b></td><td>قنطرة (مقاول منافس)</td><td>مسؤول الشركة<br><small>—</small></td><td>اختبار الصلاحيات</td><td class='ltr pw'><code>Bp-d23d9f9069d1-9a</code></td><td class='ltr pw'><code>Bp-xYT0nK3grme2FeML</code></td></tr></tbody></table></div>
+
+<h2 id="a">أ. جولة سريعة على المشروع الجاهز</h2>
+<p>مشروع «Sanabel Residence B – New Cairo» مرّ بالدورة كلها من قبل. هذه الاختبارات للقراءة والتأكد من الصلاحيات، ولا تغيّر شيئاً تقريباً. ابدأ بها لتتعرّف على المنصة.</p>
+<article class='t' data-id='A1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A1</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي الرئيس التنفيذي أريد أن أرى ما ينتظرني وحالة مشروعاتي فور الدخول.</p><ol><li>سجّل الدخول.</li><li>اقرأ الرئيسية: التاريخ، «مهامك اليوم»، بطاقة مشروع Sanabel Residence B.</li></ol>
+<p class='exp'><b>المتوقع:</b> تظهر المرحلة (أعمال الموقع)، الموقع 1,200 م²، المساحة 4,500 م²، الميزانية 85 مليون جنيه، وبطاقات التصميم والمناقصة والعقد.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A2</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد أن أرى من فعل ماذا في المشروع.</p><ol><li>افتح المشروع ← السجلات ← سجل النشاط (Activity).</li></ol>
+<p class='exp'><b>المتوقع:</b> قائمة بكل الأعمال من الشركات الثلاث مع الشخص والوقت، ويمكن تصديرها.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A3</span><span class='who ltr'>pm@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مدير المشروع أريد نظرة عامة على المشروع.</p><ol><li>الرئيسية ← افتح المشروع ← نظرة عامة.</li></ol>
+<p class='exp'><b>المتوقع:</b> المرحلة الحالية، الأرقام، وبطاقة لكل جزء من المشروع.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A4</span><span class='who ltr'>director@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مدير الاستشاري أريد متابعة سجل اللوحات.</p><ol><li>افتح المشروع ← التصميم.</li><li>اضغط أي لوحة (أرقامها تبدأ بـ SRB-).</li></ol>
+<p class='exp'><b>المتوقع:</b> سجل اللوحات بحالة كل لوحة؛ صفحة اللوحة تعرض المخطط وخطوتي الاعتماد (التوقيع الفني ثم اعتماد الرئيس التنفيذي).</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A5</span><span class='who ltr'>director@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>يجب ألا أرى ميزانية المشروع لأنني لست من شركة المالك.</p><ol><li>افتح المشروع وابحث عن الميزانية في كل مكان.</li></ol>
+<p class='exp'><b>المتوقع:</b> لا تظهر الميزانية ولا أي إشارة إليها.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A6'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A6</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد مراجعة جلسة الفتح والترسية للمناقصة.</p><ol><li>المشروع ← المناقصة ← جلسة الفتح والترسية.</li><li>اضغط «تقرير الترسية» واطبعه.</li></ol>
+<p class='exp'><b>المتوقع:</b> ثلاثة عطاءات (سهم 68,297,524، قنطرة 74,124,542، رأس سدر 79,208,649) مع الدرجة الفنية، ومحضر الفتح، وخطاب الترسية لسهم.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A7'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A7</span><span class='who ltr'>director@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مدير المقاول الفائز أريد رؤية خطاب الترسية.</p><ol><li>المناقصات ← المناقصة TND-20261208-001 ← خطاب الترسية.</li></ol>
+<p class='exp'><b>المتوقع:</b> الخطاب مقبول، والعقد بعده نشط.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A8'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A8</span><span class='who ltr'>director@qantara.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مقاولاً خاسراً يجب ألا أرى أسعار المنافسين ولا العقد.</p><ol><li>سجّل الدخول وتصفّح المناقصات والمشروعات.</li></ol>
+<p class='exp'><b>المتوقع:</b> لا يظهر عقد سهم ولا تفاصيل عطاءات الآخرين؛ المشروع لا يظهر بعد إغلاق المناقصة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A9'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A9</span><span class='who ltr'>re@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي المهندس المقيم أريد مركز متابعة الموقع.</p><ol><li>المشروع ← الموقع.</li></ol>
+<p class='exp'><b>المتوقع:</b> قوائم العمل المنتظر أولاً، ثم السجلات: IR-1 إلى IR-4 و NCR-001 (مغلق) و RFI-001 (مُجاب).</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A10'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A10</span><span class='who ltr'>structural@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي المهندس الإنشائي أريد فتح طلب فحص في تخصصي وتقييمه.</p><ol><li>الموقع ← السجلات ← افتح IR-4 (تسليح اللبشة، تقدير أ).</li></ol>
+<p class='exp'><b>المتوقع:</b> تظهر تفاصيل الفحص والتقدير والكمية 38.5 طن وسجل التصحيح (IR-3 ثم IR-4).</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A11'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A11</span><span class='who ltr'>re@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>المهندس المقيم بلا تخصص محدد يجب ألا يفتح فحوصات الإنشائي (قاعدة التخصص الصارمة).</p><ol><li>افتح نفس الفحص IR-4.</li></ol>
+<p class='exp'><b>المتوقع:</b> رسالة «الفحص غير متاح ضمن صلاحياتك». (إن رأيت الطلب فسجّل ذلك.)</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A12'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A12</span><span class='who ltr'>treasury@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي الخزينة أريد رؤية حالة المستخلصات.</p><ol><li>المشروع ← المستخلصات.</li></ol>
+<p class='exp'><b>المتوقع:</b> خطوات المطالبة الخمس، ثلاث مطالبات مدفوعة، مدفوع وموثّق 2,242,475.95 جنيه، الرصيد المستحق 0.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A13'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A13</span><span class='who ltr'>director@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي المقاول أريد رؤية المستخلصات المدفوعة وتأكيد الاستلام.</p><ol><li>المشروع ← المستخلصات ← افتح شهادة مدفوعة.</li></ol>
+<p class='exp'><b>المتوقع:</b> ثلاث شهادات مدفوعة ومؤكدة الاستلام.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A14'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A14</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مدير الموقع أريد رؤية النماذج الميدانية وطباعة نموذج.</p><ol><li>الموقع ← النماذج الميدانية ← افتح نموذجاً صادراً ← طباعة / حفظ PDF.</li></ol>
+<p class='exp'><b>المتوقع:</b> النموذج بشكل النموذج الورقي وبشعار الشركة، عربي وإنجليزي معاً.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A15'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A15</span><span class='who ltr'>estimator@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مهندس التسعير أريد رؤية مكتبة الأسعار وتحليل سعر.</p><ol><li>الشركة ← مكتبة الأسعار.</li><li>الشركة ← تحليل الأسعار ← افتح تحليلاً.</li></ol>
+<p class='exp'><b>المتوقع:</b> بنود بأسعارها، وتحليل يجمع العمالة والمواد والمعدات والمصاريف.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='A16'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>A16</span><span class='who ltr'>admin@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>مالك لا يرى مكتبة أسعار المقاول.</p><ol><li>اضغط Ctrl+K واكتب «مكتبة الأسعار»، وحاول فتح ‎/dashboard/company/rates‎.</li></ol>
+<p class='exp'><b>المتوقع:</b> لا تظهر أسعار شركة سهم أبداً.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article>
+
+<h2 id="b">ب. الدورة الكاملة على مشروع جديد</h2>
+<p>تنشئ مشروعاً جديداً «برج الاختبار – الشيخ زايد» وتمرّ به من الإنشاء حتى الدفع، بنفس فريق سنابل وكيميت وسهم. إذا توقفت خطوة، سجّل السبب وانتقل للجزء «ج» حتى يُصلَح.</p>
+<h3 id='b0'>0. التجهيز</h3><article class='t' data-id='B0.1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B0.1</span><span class='who ltr'>pm@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مدير المشروع أريد إنشاء مشروع جديد.</p><ol><li>المشروعات ← مشروع جديد.</li><li>الاسم: «برج الاختبار – الشيخ زايد»، النوع: سكني، الموقع، التواريخ، الميزانية (مثلاً 50,000,000 جنيه). احفظ.</li></ol>
+<p class='exp'><b>المتوقع:</b> يظهر المشروع في قائمة المشروعات بمرحلة التصميم.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B0.2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B0.2</span><span class='who ltr'>admin@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مسؤول المالك أريد منح فريقي أدواراً على المشروع الجديد.</p><ol><li>صلاحيات الأدوار (Role access).</li><li>امنح على «برج الاختبار»: procurement@ = مسؤول المستندات / المشتريات، evaluator@ = المراجع الفني. احفظ لكل واحد.</li></ol>
+<p class='exp'><b>المتوقع:</b> يرى كل شخص المشروع في قائمته بعد إعادة فتح التطبيق.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B0.3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B0.3</span><span class='who ltr'>pm@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تعيين استشاري التصميم.</p><ol><li>افتح المشروع ← نظرة عامة ← مربع «الاستشاري التصميمي».</li><li>اختر «Kemet Arc Consultants» واضغط تعيين.</li></ol>
+<p class='exp'><b>المتوقع:</b> يظهر كيميت آرك استشارياً للتصميم.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B0.4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B0.4</span><span class='who ltr'>admin@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مسؤول الاستشاري أريد منح فريقي أدوار التصميم على المشروع.</p><ol><li>صلاحيات الأدوار.</li><li>director@ = مدير مشروع الاستشاري؛ architect@ و structural@ و mep@ = مهندس تخصص؛ docs@ = مسؤول المستندات.</li></ol>
+<p class='exp'><b>المتوقع:</b> يرى فريق كيميت المشروع وصفحة التصميم.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B0.5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B0.5</span><span class='who ltr'>director@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تحديد قائد لكل تخصص.</p><ol><li>المشروع ← التصميم ← التخصصات / القادة (إن طُلب).</li><li>المعماري = architect@، الإنشائي والمدني = structural@، MEP والتيار الخفيف = mep@.</li></ol>
+<p class='exp'><b>المتوقع:</b> لكل تخصص قائد، وتُفتح حزم التصميم.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><h3 id='b1'>1. التصميم</h3><article class='t' data-id='B1.1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.1</span><span class='who ltr'>architect@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي المهندس المعماري أريد تسجيل لوحة ورفع مراجعتها الأولى.</p><ol><li>التصميم ← تسجيل لوحة (Register drawing): الرقم مثلاً TST-A-101، العنوان، التخصص معماري.</li><li>افتح اللوحة ← «حجز مراجعة» بالرمز P01 ← ارفع ملف PDF ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> اللوحة في السجل بمراجعة P01 والمخطط يظهر في العارض.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.2</span><span class='who ltr'>structural@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي المهندس الإنشائي أريد لوحة إنشائية أيضاً.</p><ol><li>كرر B1.1 بلوحة TST-S-101 تخصص إنشائي.</li></ol>
+<p class='exp'><b>المتوقع:</b> لوحة ثانية في السجل. (يمكن استخدام ملفات status/realistic-cycle/downloads/od-ctr-pdf)</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.3</span><span class='who ltr'>architect@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد إصدار كشف إرسال بالمخططات للمالك.</p><ol><li>التصميم ← كشوف الإرسال ← إنشاء مسودة.</li><li>أضف اللوحتين وخطاب الغلاف (PDF) ← إصدار ← تأكيد.</li></ol>
+<p class='exp'><b>المتوقع:</b> كشف إرسال TR-001 صادر.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.4</span><span class='who ltr'>procurement@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مسؤول المستندات لدى المالك أريد استلام كشف الإرسال وتعيين مراجع.</p><ol><li>التصميم ← المراجعة: استلم الكشف واختر evaluator@ مراجعاً.</li></ol>
+<p class='exp'><b>المتوقع:</b> يظهر الكشف مستلماً، ويظهر للمراجع في «مهامك اليوم».</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.5</span><span class='who ltr'>evaluator@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي المراجع الفني أريد وضع ملاحظة على مكان في اللوحة.</p><ol><li>افتح اللوحة ← «ملاحظة على اللوحة» ← اضغط على الموضع ← اكتب ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> دبوس على المخطط وملاحظة في تبويب الملاحظات.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.6'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.6</span><span class='who ltr'>architect@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد الرد على الملاحظة ورفع مراجعة جديدة P02.</p><ol><li>التصميم ← الملاحظات ← رد.</li><li>صفحة اللوحة ← حجز مراجعة P02 ← ارفع ← قدّم ← قارن P02 مع P01.</li></ol>
+<p class='exp'><b>المتوقع:</b> الرد ظاهر، والمقارنة تعرض الفرق بين المراجعتين.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.7'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.7</span><span class='who ltr'>evaluator@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد إغلاق الملاحظة والتوقيع الفني على المراجعة.</p><ol><li>أغلق الملاحظة.</li><li>صفحة اللوحة ← التوقيع الفني ← تأكيد.</li></ol>
+<p class='exp'><b>المتوقع:</b> الخطوة 1 «التوقيع الفني» مكتملة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.8'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.8</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي الرئيس التنفيذي أريد اعتماد المراجعة.</p><ol><li>الرئيسية ← «مهامك اليوم» أو التصميم ← قرارات الرئيس التنفيذي ← اعتماد ← تأكيد.</li></ol>
+<p class='exp'><b>المتوقع:</b> الخطوة 2 مكتملة، والقرار في «سجل الاعتماد»، ووقت المراجعة في «مدد المراجعة».</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B1.9'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B1.9</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تجميد كل التخصصات لفتح المناقصة.</p><ol><li>التصميم ← حالة التجميد حسب التخصص ← تجميد (Freeze) لكل تخصص.</li></ol>
+<p class='exp'><b>المتوقع:</b> كل التخصصات مجمّدة، وبوابة المناقصة مفتوحة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><h3 id='b2'>2. المناقصة</h3><article class='t' data-id='B2.1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.1</span><span class='who ltr'>procurement@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي المشتريات أريد رفع وثائق المناقصة وإنشاء المناقصة.</p><ol><li>السجلات ← المستندات: ارفع جدول الكميات والشروط والمواصفات (ملفات في status/realistic-cycle/generated).</li><li>المشروع ← المناقصة ← مناقصة جديدة: حدد المواعيد قريبة للاختبار (التأهيل بعد ساعة، العطاء بعد ساعتين، الفتح بعد ساعتين ونصف) ← انشر.</li></ol>
+<p class='exp'><b>المتوقع:</b> مناقصة TND-… منشورة بمواعيدها. (إن رفض التطبيق المواعيد القريبة فسجّل الحد الأدنى المسموح.)</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.2</span><span class='who ltr'>admin@platform.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مسؤول المنصة أريد إعداد معايير التأهيل للمناقصة.</p><ol><li>المناقصات ← إعداد المناقصة ← حمّل المناقصة ← أنشئ معايير التأهيل ← احفظ.</li></ol>
+<p class='exp'><b>المتوقع:</b> معايير التأهيل نشطة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.3</span><span class='who ltr'>procurement@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد أسئلة التأهيل المسبق.</p><ol><li>المناقصة ← فتح المناقصة ← أسئلة التأهيل المسبق ← أضف 2–3 أسئلة ← احفظ.</li></ol>
+<p class='exp'><b>المتوقع:</b> الأسئلة ظاهرة للمتقدمين.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.4</span><span class='who ltr'>director@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مدير المقاول أريد التسجيل في المناقصة وتقديم التأهيل.</p><ol><li>المناقصات ← المناقصات المتاحة ← «تسجيل الاهتمام» (Register interest).</li><li>أجب أسئلة التأهيل وارفع المستندات ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> حالة التأهيل «بانتظار المراجعة».</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.5</span><span class='who ltr'>director@qantara.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>متقدم ثانٍ للمقارنة.</p><ol><li>كرر B2.4 لشركة قنطرة.</li></ol>
+<p class='exp'><b>المتوقع:</b> متقدمان في المناقصة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.6'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.6</span><span class='who ltr'>director@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد طرح سؤال على المناقصة.</p><ol><li>مناقصاتي ← المستندات الصادرة ← اطرح سؤالاً.</li></ol>
+<p class='exp'><b>المتوقع:</b> السؤال يظهر عند المالك والاستشاري في «أسئلة المتقدمين بانتظار الرد».</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.7'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.7</span><span class='who ltr'>director@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مدير الاستشاري أريد الرد على سؤال المتقدم.</p><ol><li>الرئيسية ← أسئلة المتقدمين بانتظار الرد ← اكتب الرد ← أرسل.</li></ol>
+<p class='exp'><b>المتوقع:</b> الرد ظاهر لكل المتقدمين. (في الخطة: هذه الصفحة كانت بلا رابط للمدير؛ سجّل إن لم تجدها.)</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.8'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.8</span><span class='who ltr'>procurement@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد نشر ملحق.</p><ol><li>مستندات المناقصة ← ملحق جديد ← انشر.</li></ol>
+<p class='exp'><b>المتوقع:</b> المتقدمون يرون الملحق ويُطلب منهم الإقرار به.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.9'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.9</span><span class='who ltr'>evaluator@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مقيّماً أريد مراجعة التأهيل.</p><ol><li>الرئيسية ← التقييمات ← افتح المتقدم ← سجّل «ناجح» ← احفظ. كرر للمتقدم الثاني.</li></ol>
+<p class='exp'><b>المتوقع:</b> المتقدمان مؤهلان للتقديم.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.10'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.10</span><span class='who ltr'>procurement@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد إعداد التقييم الفني واللجنة.</p><ol><li>المناقصات ← جلسات فتح المظاريف ← فتح مساحة الاستعداد ← إعداد التقييم الفني.</li><li>المعايير والأوزان (مثلاً 50/50)، المقيّمون chair@ و evaluator@، الاعتماد للرئيس التنفيذي، ولجنة الفتح chair@ و member@ ← احفظ.</li></ol>
+<p class='exp'><b>المتوقع:</b> إعداد التقييم صادر ولا يمكن تعديله إلا بتعديل رسمي.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.11'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.11</span><span class='who ltr'>estimator@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مهندس التسعير أريد تقديم عطاء مختوم.</p><ol><li>مناقصاتي ← المستندات الصادرة ← ارفع الملف الفني والملف المالي (أمثلة في status/realistic-cycle/generated/bids) ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> إيصال تقديم؛ لا أحد يستطيع فتح العطاء قبل الجلسة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.12'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.12</span><span class='who ltr'>estimator@qantara.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>عطاء ثانٍ.</p><ol><li>كرر B2.11 لقنطرة.</li></ol>
+<p class='exp'><b>المتوقع:</b> عطاءان مختومان.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.13'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.13</span><span class='who ltr'>chair@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي رئيس اللجنة أريد فتح العطاءات في الجلسة.</p><ol><li>بعد موعد الفتح: المناقصات ← جلسات فتح المظاريف ← مساحة الاستعداد ← جلسة الفتح والترسية ← سجّل الحضور.</li><li>member@ يسجّل حضوره أيضاً ← افتح العطاءات ← سجّل المحضر.</li></ol>
+<p class='exp'><b>المتوقع:</b> العطاءات تظهر بالإجمالي، والمحضر مسجل بالحاضرين.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.14'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.14</span><span class='who ltr'>evaluator@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تقييم العروض الفنية.</p><ol><li>المناقصات ← مراجعة العروض الفنية ← افتح ← لكل معيار درجة وسبب ← سجّل. (chair@ أيضاً)</li></ol>
+<p class='exp'><b>المتوقع:</b> الدرجات خاصة حتى يغلق الرئيس المراجعة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.15'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.15</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي الرئيس التنفيذي أريد اعتماد الترسية.</p><ol><li>جلسة الفتح والترسية ← تقرير الترسية (اطبعه) ← اعتمد الترسية لسهم مع السبب.</li></ol>
+<p class='exp'><b>المتوقع:</b> خطاب ترسية صادر لسهم.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B2.16'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B2.16</span><span class='who ltr'>director@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد قبول خطاب الترسية.</p><ol><li>الرئيسية ← خطابات ترسية بانتظار ردك ← اقرأ ← اقبل.</li></ol>
+<p class='exp'><b>المتوقع:</b> الخطاب مقبول؛ يبدأ إعداد العقد.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><h3 id='b3'>3. العقد</h3><article class='t' data-id='B3.1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.1</span><span class='who ltr'>procurement@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد إعداد مسودة العقد واستيراد جدول الكميات.</p><ol><li>المشروع ← العقد ← المسودة وجدول الكميات.</li><li>استيراد من CSV (ملف boq.json حوّله أو جهّز CSV بسيطاً: الرمز، الوصف، الوحدة، الكمية، السعر) ← راجع ← احفظ.</li><li>أدخل نسبة المحتجز (5%) ومدة الدفع (30 يوماً) وتاريخ الإنجاز ← أرسل للتوقيع.</li></ol>
+<p class='exp'><b>المتوقع:</b> بنود جدول الكميات ظاهرة بإجمالي العقد.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.2</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد توقيع العقد.</p><ol><li>الرئيسية ← عقود للتوقيع ← راجع ← وقّع.</li></ol>
+<p class='exp'><b>المتوقع:</b> توقيع المالك مسجل.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.3</span><span class='who ltr'>director@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>توقيع المقاول.</p><ol><li>الرئيسية ← عقود للتوقيع ← وقّع.</li></ol>
+<p class='exp'><b>المتوقع:</b> العقد نشط.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.4</span><span class='who ltr'>pm@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تعيين الإشراف على التنفيذ.</p><ol><li>العقد ← التعيينات ← «الاستشاري المشرف على التنفيذ» = كيميت ← تعيين.</li></ol>
+<p class='exp'><b>المتوقع:</b> كيميت مشرف على التنفيذ.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.5</span><span class='who ltr'>admin@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد منح أدوار الإشراف على العقد.</p><ol><li>صلاحيات الأدوار ← على العقد الجديد: re@ مهندس مقيم، structural@ و mep@ مهندسو موقع (مع التخصص)، qs@ مهندس كميات، docs@ مسؤول مستندات.</li></ol>
+<p class='exp'><b>المتوقع:</b> فريق الإشراف يرى صفحة الموقع للعقد.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.6'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.6</span><span class='who ltr'>admin@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد منح أدوار الموقع لفريقي.</p><ol><li>صلاحيات الأدوار ← على العقد: sitemgr@ مدير موقع، siteeng@ مهندس موقع.</li></ol>
+<p class='exp'><b>المتوقع:</b> فريق المقاول يرى صفحة الموقع.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.7'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.7</span><span class='who ltr'>admin@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>منح أدوار المالية على العقد.</p><ol><li>صلاحيات الأدوار ← على العقد: finance@ و treasury@ مالية المالك.</li></ol>
+<p class='exp'><b>المتوقع:</b> يظهر لهم المستخلصات.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.8'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.8</span><span class='who ltr'>pm@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد توقيع تسليم الموقع.</p><ol><li>العقد ← تسليم الموقع ← ارفع محضر التسليم (SRB-HO-01 في generated) ← وقّع.</li><li>المقاول director@sahm والمهندس المقيم re@kemet يوقعان أيضاً.</li></ol>
+<p class='exp'><b>المتوقع:</b> يُفتح الموقع بعد التوقيعات الثلاثة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.9'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.9</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تقديم البرنامج الزمني.</p><ol><li>العقد ← البرنامج الزمني ← ارفع ملف P6 ‎.xer‎ (practice-villa.xer في status/practice-files/p6) ← راجع الأنشطة ← احفظ ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> البرنامج مقدّم للمراجعة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B3.10'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B3.10</span><span class='who ltr'>re@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد اعتماد البرنامج.</p><ol><li>الرئيسية ← برامج زمنية للمراجعة ← اعتماد مع السبب.</li></ol>
+<p class='exp'><b>المتوقع:</b> البرنامج معتمد كخط أساس.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><h3 id='b4'>4. الموقع</h3><article class='t' data-id='B4.1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.1</span><span class='who ltr'>siteeng@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مهندس الموقع أريد تقديم طلب فحص.</p><ol><li>الموقع ← النماذج الميدانية ← طلب فحص ← اختر بند الكميات (حفر مثلاً)، المكان، الموعد، صورة ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> الطلب في قائمة المهندس المقيم «طلبات فحص لإرسالها إلى مهندس».</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.2</span><span class='who ltr'>re@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد إرسال الطلب لمهندس التخصص.</p><ol><li>الرئيسية ← الطلب ← اختر structural@ ← أرسل إلى المهندس.</li></ol>
+<p class='exp'><b>المتوقع:</b> الطلب عند المهندس الإنشائي.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.3</span><span class='who ltr'>structural@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تقييم الفحص.</p><ol><li>الرئيسية أو الموقع ← استلام (Claim) ← التقدير «ج – يتطلب تصحيحاً» مع ملاحظة وصورة ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> الطلب يعود للمقاول، ويمكن فتح عدم مطابقة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.4</span><span class='who ltr'>siteeng@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد إعادة التقديم بعد التصحيح.</p><ol><li>الرئيسية ← الفحص المُعاد ← أعد التقديم مع صورة جديدة.</li></ol>
+<p class='exp'><b>المتوقع:</b> سجل التصحيحات يعرض v2.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.5</span><span class='who ltr'>structural@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد اعتماد الفحص المعاد.</p><ol><li>قيّم بـ «أ» وأدخل الكمية المفحوصة.</li></ol>
+<p class='exp'><b>المتوقع:</b> الفحص مقبول؛ الكمية متاحة للمطالبة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.6'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.6</span><span class='who ltr'>structural@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد فتح تقرير عدم مطابقة (NCR).</p><ol><li>الموقع ← النماذج الميدانية ← عدم مطابقة ← املأ ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> NCR-001 مفتوح عند المقاول.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.7'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.7</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد الرد على NCR وإغلاقه.</p><ol><li>الموقع ← السجلات الصادرة ← NCR ← رد بالإجراء التصحيحي.</li></ol>
+<p class='exp'><b>المتوقع:</b> بعدها re@kemet يغلقه، ويظهر مغلقاً في السجلات.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.8'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.8</span><span class='who ltr'>siteeng@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد طلب استيضاح (RFI).</p><ol><li>النماذج الميدانية ← طلب استيضاح ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> docs@kemet يوجّهه و re@kemet يجيب؛ يظهر «مُجاب».</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.9'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.9</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد كتابة التقرير اليومي.</p><ol><li>الموقع ← تقرير الموقع ← العمالة والمعدات والطقس والأعمال ← جرّب زر الميكروفون للكلام ← قدّم ← اطبع.</li></ol>
+<p class='exp'><b>المتوقع:</b> التقرير محفوظ ويُطبع بشعار الشركة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.10'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.10</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد توزيع مهمة على مهندسي.</p><ol><li>الموقع ← مهام الفريق ← مهمة لـ siteeng@ بتاريخ اليوم.</li></ol>
+<p class='exp'><b>المتوقع:</b> تظهر المهمة أولاً في رئيسية siteeng@.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.11'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.11</span><span class='who ltr'>structural@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تسجيل صب خرسانة واختبار المكعبات.</p><ol><li>الموقع ← الخرسانة المصبوبة ← سجّل الصب ثم نتائج 7 و 28 يوماً.</li></ol>
+<p class='exp'><b>المتوقع:</b> الجدول يقارن المصبوب بالمخطط؛ النتائج الضعيفة واضحة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.12'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.12</span><span class='who ltr'>re@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد خطة الفحص والاختبار (ITP).</p><ol><li>الموقع ← خطة الفحص والاختبار ← أنشئ ← أصدر.</li></ol>
+<p class='exp'><b>المتوقع:</b> المقاول يُنبَّه ويطّلع.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.13'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.13</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تسجيل خطر وطلب تغيير.</p><ol><li>الموقع ← سجل المخاطر ← خطر جديد (احتمال × أثر).</li><li>سجل التغييرات ← طلب تغيير ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> الخطر على المصفوفة، وطلب التغيير في السجل.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.14'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.14</span><span class='who ltr'>re@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد تقرير الجودة الشهري.</p><ol><li>الموقع ← تقرير الجودة الشهري ← اختر الشهر ← اطبع.</li></ol>
+<p class='exp'><b>المتوقع:</b> ملخص الفحوصات والملاحظات والاختبارات.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B4.15'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B4.15</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد محادثة فريق العقد.</p><ol><li>المشروع ← السجلات ← المحادثة ← أرسل رسالة فيها رابط فحص.</li></ol>
+<p class='exp'><b>المتوقع:</b> يراها أعضاء العقد فقط؛ الرابط يفتح الفحص ولا يعتمد شيئاً.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><h3 id='b5'>5. المستخلصات</h3><article class='t' data-id='B5.1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B5.1</span><span class='who ltr'>siteeng@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد المطالبة بمستخلص.</p><ol><li>المستخلصات ← أدخل الكمية المفحوصة والمقبولة ← احفظ المسودة ← قدّم.</li></ol>
+<p class='exp'><b>المتوقع:</b> لا يقبل إلا كميات من فحوصات بتقدير أ أو ب.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B5.2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B5.2</span><span class='who ltr'>qs@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بصفتي مهندس الكميات أريد قياس المطالبة.</p><ol><li>الرئيسية ← مستخلصات للقياس ← عدّل كمية مع ملاحظة ← اعتمد.</li></ol>
+<p class='exp'><b>المتوقع:</b> يظهر التخفيض وسببه.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B5.3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B5.3</span><span class='who ltr'>re@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>اعتماد المهندس المقيم.</p><ol><li>الرئيسية ← مستخلصات للاعتماد ← اعتمد.</li></ol>
+<p class='exp'><b>المتوقع:</b> الخطوة 3 مكتملة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B5.4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B5.4</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>اعتماد المالك والمبلغ المستحق.</p><ol><li>الرئيسية ← مستخلصات للموافقة ← أدخل المبلغ المستحق وارفع الشهادة ← وافق.</li></ol>
+<p class='exp'><b>المتوقع:</b> الخطوة 4 مكتملة مع المبلغ. (أو finance@sanabel حسب الدور)</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B5.5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B5.5</span><span class='who ltr'>treasury@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>تسجيل الدفع.</p><ol><li>الرئيسية ← مدفوعات للتسجيل ← مرجع التحويل والتاريخ وإشعار البنك ← احفظ.</li></ol>
+<p class='exp'><b>المتوقع:</b> الشهادة «مدفوعة بانتظار التأكيد».</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='B5.6'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B5.6</span><span class='who ltr'>director@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>تأكيد الاستلام.</p><ol><li>المستخلصات ← الشهادة المدفوعة ← تأكيد الاستلام.</li></ol>
+<p class='exp'><b>المتوقع:</b> الحالة «مدفوعة»، والرصيد صفر.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><h3 id='b6'>6. الإغلاق</h3><article class='t' data-id='B6.1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>B6.1</span><span class='who ltr'>pm@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>أريد شهادة الإنجاز العملي وفترة العيوب.</p><ol><li>العقد ← الإنجاز العملي والعيوب ← سجّل الإنجاز.</li></ol>
+<p class='exp'><b>المتوقع:</b> تبدأ فترة العيوب. (إن لم يسمح التطبيق بعد، سجّل ما ينقص.)</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article>
+
+<h2 id="c">ج. ميزات عامة وصلاحيات</h2>
+<article class='t' data-id='C1'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C1</span><span class='who ltr'>أي حساب</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>اللغة: أبدّل بين العربية والإنجليزية.</p><ol><li>زر اللغة في الأعلى.</li></ol>
+<p class='exp'><b>المتوقع:</b> الصفحة كلها تتحول، والعربية من اليمين لليسار، والاختيار يبقى بعد الخروج والدخول.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C2'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C2</span><span class='who ltr'>أي حساب</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>المظهر: أغيّر اللون والزوايا ولون القائمة.</p><ol><li>زر الإعدادات ← اختر لوناً من 12.</li></ol>
+<p class='exp'><b>المتوقع:</b> يُحفظ في الحساب ويظهر على جهاز آخر.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C3'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C3</span><span class='who ltr'>أي حساب</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>البحث: أصل لأي صفحة بلوحة المفاتيح.</p><ol><li>Ctrl+K ← اكتب «شهادة دفع» أو «payment».</li></ol>
+<p class='exp'><b>المتوقع:</b> نتائج بالعربية والإنجليزية، فقط ما يحق لك.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C4'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C4</span><span class='who ltr'>أي حساب</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>التصدير: أصدّر قائمة.</p><ol><li>أي قائمة (اللوحات، السجلات) ← تصدير CSV.</li></ol>
+<p class='exp'><b>المتوقع:</b> ملف CSV ينزل، والتصدير يظهر في سجل النشاط.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C5'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C5</span><span class='who ltr'>sitemgr@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>الهاتف: أثبّت التطبيق.</p><ol><li>افتح الموقع من هاتفك ← أضف إلى الشاشة الرئيسية.</li></ol>
+<p class='exp'><b>المتوقع:</b> يفتح كتطبيق. (على النسخة المحلية الهاتف يحتاج عنوان الكمبيوتر؛ الأسهل الموقع الحي.)</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C6'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C6</span><span class='who ltr'>siteeng@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>بدون إنترنت: أبدأ نموذجاً ثم أفصل الإنترنت.</p><ol><li>ابدأ طلب فحص ← وضع الطيران ← أكمل ← أعد الاتصال.</li></ol>
+<p class='exp'><b>المتوقع:</b> النموذج لا يضيع ويُرسل عند عودة الاتصال، ووقت الوصول الرسمي هو وقت التسجيل.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C7'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C7</span><span class='who ltr'>أي حساب</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>صفحة المساعدة.</p><ol><li>المساعدة والأدلة ← دليل وظيفتك ← طباعة.</li></ol>
+<p class='exp'><b>المتوقع:</b> دليل خطوة بخطوة بصورة، ويُطبع.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C8'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C8</span><span class='who ltr'>admin@sahm.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>شعار الشركة على النماذج.</p><ol><li>ملف الشركة ← ارفع شعاراً ← اطبع نموذجاً ميدانياً.</li></ol>
+<p class='exp'><b>المتوقع:</b> الشعار الجديد على الورقة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C9'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C9</span><span class='who ltr'>admin@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>الدخول بخطوتين.</p><ol><li>إعدادات الحساب ← تفعيل الخطوتين.</li></ol>
+<p class='exp'><b>المتوقع:</b> على النسخ التجريبية لا يُرسل بريد فعلاً، فلا يصل الرمز: سجّل فقط أن الإعداد موجود ولا تفعّله لكل الشركة.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C10'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C10</span><span class='who ltr'>ceo@sanabel.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>مساعدات الذكاء الاصطناعي (إن كانت مفعلة).</p><ol><li>نظرة عامة على المشروع ← «اسأل مشروعك» ← «ما الفحوصات المتأخرة؟».</li></ol>
+<p class='exp'><b>المتوقع:</b> إجابة مرتبطة بالسجلات، بلا أرقام مالية. على الموقع الحي الذكاء الاصطناعي مغلق.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C11'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C11</span><span class='who ltr'>director@kemet.example.test</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>الصلاحيات: لا أرى ما لا يخصني.</p><ol><li>حاول فتح المستخلصات والميزانية ومكتبة أسعار المقاول.</li></ol>
+<p class='exp'><b>المتوقع:</b> لا يظهر شيء منها ولا رابط إليها.</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article><article class='t' data-id='C12'>
+<header><label class='chk'><input type='checkbox' data-k='done'><span>تم</span></label>
+<span class='id'>C12</span><span class='who ltr'>أي حساب</span>
+<select data-k='res'><option value=''>النتيجة</option><option value='ok'>نجح ✓</option><option value='bug'>خطأ ✗</option><option value='block'>متوقف ⏸</option></select></header>
+<p class='story'>لا يضيع ما كتبته.</p><ol><li>ابدأ نموذجاً طويلاً ← انتقل لصفحة أخرى ← ارجع.</li></ol>
+<p class='exp'><b>المتوقع:</b> سجّل هل بقي ما كتبته (طلب 9 ديسمبر: لم يُبنَ بعد في كل النماذج).</p>
+<textarea data-k='note' placeholder='ملاحظاتك: ما حدث، رسالة الخطأ، رابط الصفحة…'></textarea></article>
+
+<h2 id="bug">الإبلاغ عن الأخطاء</h2>
+<div class="box">عند الخطأ اكتب في الملاحظات: <b>رقم الاختبار، الحساب، رابط الصفحة، ماذا ضغطت، ماذا ظهر</b>، وخذ صورة للشاشة.<br>
+ثم <button onclick="exportNotes()">انسخ تقرير النتائج</button> والصقه في المحادثة مع Claude ليصلح الأخطاء.
+<button onclick="if(confirm('مسح كل العلامات والملاحظات؟')){localStorage.removeItem(K);location.reload()}">ابدأ من جديد</button></div>
+</div>
+<script>
+const K="ba-test-plan-v1";let S=JSON.parse(localStorage.getItem(K)||"{}");
+function save(){localStorage.setItem(K,JSON.stringify(S));prog()}
+function prog(){const all=document.querySelectorAll("article.t");let d=0;all.forEach(a=>{const s=S[a.dataset.id]||{};if(s.done)d++;a.classList.remove("ok","bug","block");if(s.res)a.classList.add(s.res)});
+document.getElementById("pt").textContent=d+"/"+all.length;document.getElementById("pb").style.width=(100*d/all.length)+"%"}
+document.querySelectorAll("article.t").forEach(a=>{const id=a.dataset.id;const s=S[id]||{};
+a.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=!!s[k];else el.value=s[k]||"";
+el.addEventListener(el.tagName==="TEXTAREA"?"input":"change",()=>{S[id]=S[id]||{};S[id][k]=el.type==="checkbox"?el.checked:el.value;save()})})});
+
+function exportNotes(){const lines=["نتائج اختبار Blueprint Authority"];document.querySelectorAll("article.t").forEach(a=>{const s=S[a.dataset.id];if(!s)return;
+const r={ok:"نجح",bug:"خطأ",block:"متوقف"}[s.res]||(s.done?"تم":"");if(!r&&!s.note)return;lines.push(a.dataset.id+" | "+r+(s.note?" | "+s.note:""))});
+const t=lines.join("\n");navigator.clipboard.writeText(t).then(()=>alert("تم النسخ: "+(lines.length-1)+" اختبار"),()=>prompt("انسخ:",t))}
+prog();
+</script></body></html>
